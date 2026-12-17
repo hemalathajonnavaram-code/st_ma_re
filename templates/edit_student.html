@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Edit student{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">STUDENT RECORDS</p>
+        <h1>Edit student</h1>
+        <p class="page-subtitle">Update the details for {{ student.student_name }}.</p>
+    </div>
+    <a class="btn btn-light back-button" href="{% url 'student_list' %}">← Back to directory</a>
+</section>
+
+<section class="form-card">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "partials/student_form_fields.html" %}
+        <div class="form-actions">
+            <a class="btn btn-light" href="{% url 'student_list' %}">Cancel</a>
+            <button class="btn btn-primary app-button" type="submit">Save changes</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

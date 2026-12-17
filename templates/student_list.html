@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h1>Student directory</h1>
+        <p class="page-subtitle">Manage student information in one place.</p>
+    </div>
+    <a class="btn btn-primary app-button" href="{% url 'add_student' %}">+ Add student</a>
+</section>
+
+<section class="summary-card" aria-label="Student record summary">
+    <div class="summary-icon" aria-hidden="true">▤</div>
+    <div>
+        <p class="summary-label">Total students</p>
+        <p class="summary-value">{{ total_students }}</p>
+    </div>
+</section>
+
+<section class="content-card">
+    <div class="table-toolbar">
+        <div>
+            <h2>All students</h2>
+            <p class="muted-copy">
+                {% if query %}Search results for “{{ query }}”{% else %}Browse and manage your student records.{% endif %}
+            </p>
+        </div>
+        <form class="search-form" method="get" action="{% url 'student_list' %}" role="search">
+            <label class="visually-hidden" for="student-search">Search by name or roll number</label>
+            <input id="student-search" class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search name or roll number">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+            {% if query %}<a class="btn btn-light" href="{% url 'student_list' %}">Clear</a>{% endif %}
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table student-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Student</th>
+                    <th scope="col">Roll number</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Contact</th>
+                    <th scope="col">Marks</th>
+                    <th scope="col" class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td>
+                            <div class="student-identity">
+                                <span class="avatar">{{ student.student_name|first|upper }}</span>
+                                <span>
+                                    <span class="student-name">{{ student.student_name }}</span>
+                                    <span class="student-detail">{{ student.age }} years · {{ student.get_gender_display }}</span>
+                                </span>
+                            </div>
+                        </td>
+                        <td><span class="roll-badge">{{ student.roll_number }}</span></td>
+                        <td>{{ student.department }}</td>
+                        <td>
+                            <span class="contact-email">{{ student.email }}</span>
+                            <span class="student-detail">{{ student.phone }}</span>
+                        </td>
+                        <td><span class="marks-badge">{{ student.marks }}%</span></td>
+                        <td>
+                            <div class="row-actions">
+                                <a class="btn btn-sm btn-edit" href="{% url 'edit_student' student.id %}">Edit</a>
+                                <form method="post" action="{% url 'delete_student' student.id %}" onsubmit="return confirm('Delete this student record?');">
+                                    {% csrf_token %}
+                                    <button class="btn btn-sm btn-delete" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <div class="empty-state-icon" aria-hidden="true">⌕</div>
+                                <h3>{% if query %}No matching students{% else %}No student records yet{% endif %}</h3>
+                                <p>{% if query %}Try another name or roll number.{% else %}Add your first student to get started.{% endif %}</p>
+                                {% if not query %}<a class="btn btn-primary app-button" href="{% url 'add_student' %}">Add first student</a>{% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
