@@ -13,16 +13,14 @@
     <nav class="navbar navbar-expand-lg navbar-dark app-navbar">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'student_list' %}">
-                <span class="brand-mark">SR</span>
-                <span>Student<span class="brand-light"> Records</span></span>
+                <span>Student Record Management System</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="mainNavigation">
                 <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                    <a class="nav-link" href="{% url 'student_list' %}">Dashboard</a>
-                    <a class="btn btn-nav-action" href="{% url 'add_student' %}">+ Add student</a>
+                    <a class="nav-link" href="{% url 'student_list' %}">Student List</a>
                 </div>
             </div>
         </div>

@@ -20,6 +20,7 @@ class Student(models.Model):
         decimal_places=2,
         validators=[MinValueValidator(0), MaxValueValidator(100)],
     )
+    photo = models.ImageField(upload_to="student_photos/", blank=True)
 
     class Meta:
         ordering = ["student_name", "roll_number"]

@@ -2,6 +2,9 @@
     {% for field in form %}
         <div class="field-wrap{% if field.name == 'student_name' or field.name == 'department' %} field-wide{% endif %}">
             <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {% if field.name == 'photo' and student.photo %}
+                <img class="photo-preview" src="{{ student.photo.url }}" alt="Current photo of {{ student.student_name }}">
+            {% endif %}
             {{ field }}
             {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
             {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}

@@ -13,7 +13,7 @@
 </section>
 
 <section class="form-card">
-    <form method="post" novalidate>
+    <form method="post" enctype="multipart/form-data" novalidate>
         {% csrf_token %}
         {% include "partials/student_form_fields.html" %}
         <div class="form-actions">
